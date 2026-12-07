@@ -2,8 +2,12 @@
 # Nomme une window « <repo>-<n> » : n = premier numéro libre pour ce repo dans la session.
 # Repo = racine git du dossier (une window ouverte dans frontend/ compte pour son repo),
 # sans le préfixe « <session>_ » (session « projet » : projet_api → api). Appelé par les hooks after-new-window / after-new-session.
+# Les windows créées avec un nom explicite gardent ce nom.
 sock=$1 sess=$2 win=$3 dir=$4
 t() { tmux -S "$sock" "$@"; }
+
+# Window nommée explicitement (-n, ex. profils tmuxinator) : tmux y a mis automatic-rename=off en local → on n'y touche pas
+[ "$(t show -wv -t "$win" automatic-rename)" = off ] && exit 0
 
 top=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || top=$dir
 repo=$(basename "$top")

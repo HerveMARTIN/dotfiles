@@ -76,9 +76,9 @@ bindsym $mod+Shift+h exec xdg-open /usr/share/doc/manjaro/i3_help.pdf
 bindsym $mod+Ctrl+x --release exec --no-startup-id xkill
 
 # Audio
-bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
-bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioRaiseVolume exec --no-startup-id amixer -q sset PCM 5%+
+bindsym XF86AudioLowerVolume exec --no-startup-id amixer -q sset PCM 5%-
+bindsym XF86AudioMute exec --no-startup-id amixer -q sset PCM toggle
 
 # focus_follows_mouse no
 
@@ -296,7 +296,9 @@ bindsym $mod+F8 exec ~/.screenlayout/default.sh
 bindsym $mod+F9 exec ~/.screenlayout/duo.sh
 
 # Autostart applications
-exec --no-startup-id xrandr --output HDMI1 --off --output DP2 --mode 1920x1080 --pos 0x0 --rotate normal --output DP1 --primary --mode 1920x1080 --pos 1920x0 --rotate normal --output VIRTUAL1 --off
+# écrans : applique le profil autorandr correspondant aux écrans branchés
+exec --no-startup-id autorandr --change
+exec --no-startup-id ~/.local/bin/lid-autorandr
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec --no-startup-id nitrogen --restore; sleep 1; compton -b
 #exec --no-startup-id manjaro-hello

@@ -78,3 +78,6 @@ eval (scw autocomplete script shell=fish)
 if test -f /opt/homebrew/share/google-cloud-sdk/path.fish.inc
   source /opt/homebrew/share/google-cloud-sdk/path.fish.inc
 end
+
+# Vault Kosmos
+set -gx VAULT_ADDR https://vault.kosmos.fr
